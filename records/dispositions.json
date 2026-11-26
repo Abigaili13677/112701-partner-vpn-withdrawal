@@ -1,0 +1,24 @@
+[
+  {
+    "id": "stop-1",
+    "contract": "contract-A",
+    "sessions": [
+      "alpha-q"
+    ],
+    "state": "requested",
+    "at": 51
+  },
+  {
+    "id": "end-right",
+    "for": "stop-1",
+    "seen_id": "peer-11",
+    "at": 52,
+    "received": 58,
+    "confirmed_on": "outer"
+  },
+  {
+    "id": "draft-b",
+    "candidate": "beta-q",
+    "approved": false
+  }
+]

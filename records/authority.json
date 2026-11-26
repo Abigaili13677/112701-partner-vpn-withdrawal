@@ -1,0 +1,21 @@
+[
+  {
+    "id": "contract-A",
+    "firm": "vendor",
+    "scope": "county-a",
+    "device": "v-lap",
+    "expires": 90
+  },
+  {
+    "id": "contract-B",
+    "firm": "vendor",
+    "scope": "county-b",
+    "device": "v-lap",
+    "expires": 100
+  },
+  {
+    "id": "revoke-A",
+    "contract": "contract-A",
+    "effective": 50
+  }
+]

@@ -1,0 +1,23 @@
+[
+  {
+    "id": "sess-A",
+    "observed_id": "alpha-q",
+    "contract": "contract-A",
+    "site": "outer",
+    "started": 40
+  },
+  {
+    "id": "sess-A-peer",
+    "observed_id": "peer-11",
+    "contract": "contract-A",
+    "relation": "alpha-q",
+    "status": "seen"
+  },
+  {
+    "id": "sess-B",
+    "observed_id": "beta-q",
+    "contract": "contract-B",
+    "site": "inner",
+    "started": 45
+  }
+]
