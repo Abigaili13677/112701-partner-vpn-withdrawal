@@ -53,5 +53,25 @@ def main():
     print(json.dumps(result, ensure_ascii=False))
 
 
+def __getattr__(name):
+    """惰性转出领域服务 API，兼容 ``from records_view import analyze`` 等写法。
+
+    使用 PEP 562 模块级 ``__getattr__`` 而非文件顶部导入，避免与 :mod:`service`
+    之间的循环导入；只有真正请求这些名字时才加载服务模块。
+    """
+    if name.startswith("_"):
+        raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
+    try:
+        import service as _service
+    except Exception:  # pragma: no cover - 服务模块缺失时不影响基础读取入口
+        raise AttributeError(f"module {__name__!r} has no attribute {name!r}") from None
+    try:
+        value = getattr(_service, name)
+    except AttributeError:
+        raise AttributeError(f"module {__name__!r} has no attribute {name!r}") from None
+    globals()[name] = value
+    return value
+
+
 if __name__ == "__main__":
     main()
